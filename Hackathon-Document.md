@@ -23,13 +23,6 @@ Below are the programmer tasks and pre-requisites.
 		- Use the function getDataFromURL() to get the data form the sheet.
 	- **Files:**
 		- SheetConfig Service
-3. Create the AS, CT and B structures.
-	- **Steps:**
-		- Use the functions makeAS, makeCellTypes and makeBioMarkers.
-		- Modify the functions to accept cell_row, uberon_row(default it to 0) and marker_row. So the functions will look like: `makeAS(data, cell_row=this.sheet.cell_row, uberon_row=this.sheet.uberon_row, marker_row=this.sheet.marker_row)` and same for the other functions.
-		- The choice of data structure is yours. You can keep it as a simple array as this will be used to get an intersection between the nodes that are present in the visualization and the DD data.
-	- **Files:**
-		- SheetConfig Service
 4. In the Vega specification, make an additional data field to accept the DD data.
 	- **Steps:**
 		- Add another field in the "data" field of the Vega spec in makeVegaSpec() to accept the DD data.
