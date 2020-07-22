@@ -32,7 +32,7 @@ Below are the programmer tasks and pre-requisites.
 	   - SheetConfig Service
 2. Create a new function in the Tree Service to accept the data from the above step. 
 	- **Steps:**
-			- In Tree Service, create a function called `compareDD()` that takes in the data from the step above.
+			- In Tree Service, create a function called `makeDD()` that takes in the data from the step above.
 			- Call `getDataFromURL()` to get the data.
 			- Use the functions `makeAS()`, `makeCellTypes()` and `makeBioMarkers()` to build the AS, Ct and B from the sheet data. (Use any data structure for this. Simplest will be an array of strings. This array will be used to find an intersection between this data (dd) and the nodes of the tree).
 	- **Files:**
