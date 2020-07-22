@@ -55,8 +55,8 @@ Below are the programmer tasks and pre-requisites.
 		- Report Service
 
 ## Links
-1. https://github.com/hubmapconsortium/ccf-asct-reporter
-2. https://hubmapconsortium.github.io/ccf-asct-reporter/
-3. https://vega.github.io/vega/docs/data/
-4. https://vega.github.io/vega/docs/marks/path/
-5. https://vega.github.io/vega/docs/api/view/
+1. Repository: https://github.com/hubmapconsortium/ccf-asct-reporter
+2. Working Demo: https://hubmapconsortium.github.io/ccf-asct-reporter/
+3. Vega docs for Data: https://vega.github.io/vega/docs/data/
+4. Vega Docs for path: https://vega.github.io/vega/docs/marks/path/
+5. Vega View API Docs: https://vega.github.io/vega/docs/api/view/
