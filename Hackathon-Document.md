@@ -18,11 +18,12 @@ Below are the programmer tasks and pre-requisites.
       - On clicking the button, a modal should open up. (Angular Modal)
       - The inputs that need to be taken by user:
 	      - The link to the google sheet.
-	      - The headers that need to be considered. These fields will be used by `makeAS()`, `makeCellTypes()` and `makeBioMarkers()` to compute the data. The fields to input a
-			      - cell_col (number): The column number in which the cell types are present.
-			      - marker_col (number): The column number in which the biomarkers are present.
-			      - report_cols (array): The column numbers of AS, CT and B.
-			      - uberon_col (number): Set it to 0.
+	      - The headers that need to be considered. These fields will be used by `makeAS()`, `makeCellTypes()` and `makeBioMarkers()` to compute the data. The fields to input are,
+
+			      cell_col (number): The column number in which the cell types are present.
+			      marker_col (number): The column number in which the biomarkers are present.
+			      report_cols (array): The column numbers of AS, CT and B.
+			      uberon_col (number): Set it to 0.
    - **Files:**
 	   - Navbar component
 	   - Navbar HTML
