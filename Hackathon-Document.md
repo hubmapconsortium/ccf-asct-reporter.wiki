@@ -1,6 +1,3 @@
-
-# Hackathon Document
-
 Below are the programmer tasks and pre-requisites.
 
 ## Prerequisites:
