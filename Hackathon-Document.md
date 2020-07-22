@@ -1,4 +1,7 @@
+## Introduction
 
+The CCF ASCT+B Reporter is a visualization tool for displaying anatomical structures, cell types, and biomarker (ASCT+B) tables for different human organs. We use the manually generated ASCT+B tables as gold standard and compare it to data-driven (DD) approaches for generating info on what Biomarkers (B) are most indicative for what Cell Types (CT) in which Anatomical Structures (AS).
+ 
 Below are the programmer tasks and pre-requisites.
 
 ## Prerequisites:
