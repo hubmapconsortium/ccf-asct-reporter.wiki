@@ -5,6 +5,10 @@ Below are the programmer tasks and pre-requisites.
 - Must be familiar with Angular, Javascript/Typescript.
 - Vega is being used for the visualizations, so knowledge of the library is important.
 
+## Before you start:
+
+- Follow the installation guides on the GitHub README to get the reporter on your system.
+
 ## Tasks
 
 1. Give user the ability to input the link for the DD sheet.
@@ -49,3 +53,10 @@ Below are the programmer tasks and pre-requisites.
 		- Report Component
 		- Report HTML
 		- Report Service
+
+## Links
+1. https://github.com/hubmapconsortium/ccf-asct-reporter
+2. https://hubmapconsortium.github.io/ccf-asct-reporter/
+3. https://vega.github.io/vega/docs/data/
+4. https://vega.github.io/vega/docs/marks/path/
+5. https://vega.github.io/vega/docs/api/view/
