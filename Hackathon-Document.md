@@ -1,3 +1,4 @@
+
 Below are the programmer tasks and pre-requisites.
 
 ## Prerequisites:
@@ -15,36 +16,45 @@ Below are the programmer tasks and pre-requisites.
    - **Steps:**
       - Create an additional icon on the navigation toolbar at the top.
       - On clicking the button, a modal should open up. (Angular Modal)
-      - The modal inputs the link to the google sheet, and header numbers that need to be used from the sheet.
+      - The inputs that need to be taken by user:
+	      - The link to the google sheet.
+	      - The headers that need to be considered. These fields will be used by `makeAS()`, `makeCellTypes()` and `makeBioMarkers()` to compute the data. The fields to input a
+			      - cell_col (number): The column number in which the cell types are present.
+			      - marker_col (number): The column number in which the biomarkers are present.
+			      - report_cols (array): The column numbers of AS, CT and B.
+			      - uberon_col (number): Set it to 0.
    - **Files:**
 	   - Navbar component
 	   - Navbar HTML
 	   - App Component
 	   - App HTML
 	   - SheetConfig Service
-2. Extract the data from the sheet
+2. Create a new function in the Tree Service to accept the data from the above step. 
 	- **Steps:**
-		- Use the function getDataFromURL() to get the data form the sheet.
+			- In Tree Service, create a function called `compareDD()` that takes in the data from the step above.
+			- Call `getDataFromURL()` to get the data.
+			- Use the functions `makeAS()`, `makeCellTypes()` and `makeBioMarkers()` to build the AS, Ct and B from the sheet data. (Use any data structure for this. Simplest will be an array of strings. This array will be used to find an intersection between this data (dd) and the nodes of the tree).
 	- **Files:**
-		- SheetConfig Service
-4. In the Vega specification, make an additional data field to accept the DD data.
+			- Tree Component
+			- SheetConfig Service
+5. In the Vega specification, make an additional data field to accept the DD data.
 	- **Steps:**
 		- Add another field in the "data" field of the Vega spec in makeVegaSpec() to accept the DD data.
 		- Add a transformation such that this data field contains only the intersection between the "nodes" data and the "dd" data. This will be used to highlight the paths.
 	- **Files:**
 		- Tree Component
-5. Update the "paths" in the Vega specification.
+6. Update the "paths" in the Vega specification.
 	- **Steps:**
 		- Use the data in "dd" to highlight the paths to GREEN.
 	- **Files:**
 		- Tree Component
-6. Use the Vega View API to insert the new data. 
+7. Use the Vega View API to insert the new data. 
 	- **Steps:**
 		- Make a function similar to the makeBimodalGraph() function in the Tree Component.
-		- This function should set the "dd" data in the vega spec to the data that you parsed from steps 2 and 3.
+		- This function should set the "dd" data in the vega spec to the data that was created from steps 2.
 	- **Files:**
 		- Tree Component
-7. Add additional fields to the report to display the DD data.
+8. Add additional fields to the report to display the DD data.
 	- **Steps:**
 		- In the report service, get the DD data. Find the intersection between the DD data and the nodes data. 
 		- Add another field to the report - _Common CT and B_ and show its number.
