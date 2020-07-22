@@ -4,7 +4,7 @@ The CCF ASCT+B Reporter is a visualization tool for displaying anatomical struct
 
 DD = Data Driven ASCT+B table (as opposed to manually compiled). And example of a DD can be found [here](https://docs.google.com/spreadsheets/d/1ZWEpKDvoTvKSAd_4iFirsp5RaxHKainrI_GaM2TFlJw/edit#gid=0).
 
-Flattened expert generated tables are [here](https://docs.google.com/spreadsheets/d/1j_SLhFipRWUcRZrCDfNH15OWoiLf7cJks7NVppe3htI/edit#gid=1199090884)
+Flattened expert generated tables are [here](https://docs.google.com/spreadsheets/d/1j_SLhFipRWUcRZrCDfNH15OWoiLf7cJks7NVppe3htI/edit#gid=1199090884).
 
 **Goal:** DD table is a proper subset of M table. Make changes to the existing visualization by reading additional data to highlight paths and nodes that are present in both the tables, DD and M.
 
