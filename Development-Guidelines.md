@@ -1,4 +1,3 @@
-# Development Guidelines
 This document will server as a holy grail for avoiding as many merge conflicts and incorrect merges as well as standardize the procedure to collaborate. Below are a few rules that should be followed while working together on the ASCT+B Reporter.
 
 1. **Never push to `main`.** All new features/bug fixes should be targeted toward `develop`. Only when code is approved, should it be pushed to master for production.
