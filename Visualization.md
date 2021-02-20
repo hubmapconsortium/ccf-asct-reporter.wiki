@@ -33,7 +33,9 @@ To create a error free visualization while also trying to capture the requiremen
 4. a custom comparator value that keeps tract of the current node's parent(s).
 
 The comparator is needed because there are many instances where the node has the same name, ontology link and rdfs label, but have different parents. So if the comparator was not present, such nodes would get merged and would be show linked to the parent node that appears first in the visualization creating process. Below is what the object of a `TreeNode` looks like,
-```typescript
+<details>
+<summary>TreeNode Object</summary>
+<code>
 {
   children: 8
   color: "#E41A1C"
@@ -54,7 +56,8 @@ The comparator is needed because there are many instances where the node has the
   y: 811.4035087719299
   Symbol(vega_id): 17
 }
-```
+</code>
+</details>
 
 ### Peculiar Behavior
 
