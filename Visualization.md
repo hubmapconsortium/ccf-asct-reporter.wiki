@@ -135,28 +135,28 @@ B nodes have an additional function where the user can choose between which biom
 
 The visualization can be changes via a few parameters defined in the graph controls. These values can be exported to a JSON.
 
-### Show all AS
+#### Show all AS
 
 This option will only be visible on the `All Organs` visualization. This will show all the anatomical structures for each organ in the visualization. This is switched off by default. 
 
-### Ontology IDs
+#### Ontology IDs
 
 The visibility of the ontology IDs can be toggled. On hiding, the IDs below the structure names will disappear. This is switched on by default. 
 
-### Tree Width
+#### Tree Width
 
 Change the partonomy tree width. This is set to a value mentioned in the [config file](https://github.com/hubmapconsortium/ccf-asct-reporter/blob/develop/projects/v2/src/app/static/config.ts).
 
-### Tree Height
+#### Tree Height
 
 Change the partonomy tree height. This is set to a value mentioned in the [config file](https://github.com/hubmapconsortium/ccf-asct-reporter/blob/develop/projects/v2/src/app/static/config.ts).
 
 
-### Bimodal Distance X
+#### Bimodal Distance X
 
 Horizontal distance between AS - CT and CT - B nodes. This is set to a value mentioned in the [config file](https://github.com/hubmapconsortium/ccf-asct-reporter/blob/develop/projects/v2/src/app/static/config.ts).
 
-### Bimodal Distance Y
+#### Bimodal Distance Y
 
 Vertical distance between AS - CT and CT - B nodes. This is set to a value mentioned in the [config file](https://github.com/hubmapconsortium/ccf-asct-reporter/blob/develop/projects/v2/src/app/static/config.ts).
 
