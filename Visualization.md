@@ -91,11 +91,11 @@ The bimodal network links the anatomical structures to the cell types, and then 
 
 ### Cell Type Layer (CT nodes)
 
-These nodes are colored in blue. They are built by using 2 configuration variables `bimodal_distance_x`(which is the horizontal distance between the last layer of the AS nodes and the CT nodes) and `bimodal_distance_y` (which is the vertical distance between each CT node). These both can be configured on the fly (please see Graph Controls). Hovering and clicking on these nodes will highlight the respective AS and B nodes that the node is connected to. These connections are made by using the last layer of the anatomical structures from the main data. These nodes are case sensitive. Uniqueness of these nodes are defines by the combination of the name, ontology link and the rdfs label.
+These nodes are colored in blue. They are built by using 2 configuration variables `bimodal_distance_x`(which is the horizontal distance between the last layer of the AS nodes and the CT nodes) and `bimodal_distance_y` (which is the vertical distance between each CT node). These both can be configured on the fly (please see [Graph Controls](https://github.com/hubmapconsortium/ccf-asct-reporter/wiki/Visualization/_edit#graph-controls)). Hovering and clicking on these nodes will highlight the respective AS and B nodes that the node is connected to. These connections are made by using the last layer of the anatomical structures from the main data. These nodes are case sensitive. Uniqueness of these nodes are defines by the combination of the name, ontology link and the rdfs label.
 
 ### Biomarker Layer (B nodes)
 
-These nodes are colored in green. They are built by using 2 configuration variables `bimodal_distance_x`(which is the horizontal distance between the CT nodes and the B nodes) and `bimodal_distance_y` (which is the vertical distance between each B node). These both can be configured on the fly (please see Graph Controls). Hovering and clicking on these nodes will highlight the respective CT and B nodes that the node is connected to. These nodes are case sensitive. Uniqueness of these nodes are defines by the combination of the name, ontology link and the rdfs label.
+These nodes are colored in green. They are built by using 2 configuration variables `bimodal_distance_x`(which is the horizontal distance between the CT nodes and the B nodes) and `bimodal_distance_y` (which is the vertical distance between each B node). These both can be configured on the fly (please see [Graph Controls](https://github.com/hubmapconsortium/ccf-asct-reporter/wiki/Visualization/_edit#graph-controls)). Hovering and clicking on these nodes will highlight the respective CT and B nodes that the node is connected to. These nodes are case sensitive. Uniqueness of these nodes are defines by the combination of the name, ontology link and the rdfs label.
 
 ## Interactions & Tooltips
 
@@ -130,3 +130,36 @@ B nodes have an additional function where the user can choose between which biom
 - gene
 - protein
 
+
+## Graph Controls 
+
+The visualization can be changes via a few parameters defined in the graph controls. These values can be exported to a JSON.
+
+### Show all AS
+
+This option will only be visible on the `All Organs` visualization. This will show all the anatomical structures for each organ in the visualization. This is switched off by default. 
+
+### Ontology IDs
+
+The visibility of the ontology IDs can be toggled. On hiding, the IDs below the structure names will disappear. This is switched on by default. 
+
+### Tree Width
+
+Change the partonomy tree width. This is set to a value mentioned in the [config file](https://github.com/hubmapconsortium/ccf-asct-reporter/blob/develop/projects/v2/src/app/static/config.ts).
+
+### Tree Height
+
+Change the partonomy tree height. This is set to a value mentioned in the [config file](https://github.com/hubmapconsortium/ccf-asct-reporter/blob/develop/projects/v2/src/app/static/config.ts).
+
+
+### Bimodal Distance X
+
+Horizontal distance between AS - CT and CT - B nodes. This is set to a value mentioned in the [config file](https://github.com/hubmapconsortium/ccf-asct-reporter/blob/develop/projects/v2/src/app/static/config.ts).
+
+### Bimodal Distance Y
+
+Vertical distance between AS - CT and CT - B nodes. This is set to a value mentioned in the [config file](https://github.com/hubmapconsortium/ccf-asct-reporter/blob/develop/projects/v2/src/app/static/config.ts).
+
+---
+
+[Back to Home](https://github.com/hubmapconsortium/ccf-asct-reporter/wiki)
