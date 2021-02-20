@@ -5,7 +5,7 @@ The [CCF ASCT+B Reporter v2](https://hubmapconsortium.github.io/ccf-asct-reporte
 
 
 ## Table of Contents
-1. Getting Started
+1. [Getting Started](https://github.com/hubmapconsortium/ccf-asct-reporter/wiki/Getting-Started)
 2. Installation
 3. Visualization 
 4. Compare
