@@ -69,7 +69,7 @@ The visualization would be
 
 `A1 ->  A2 -> A3 ->  C2-> B`
  
-Here, A3’s parent is A2 (in row2), so even though there’s no structure after A2 in row1, the A3 in row2 will be added to A2. Which is why the number of connections are lesser as a lot of the nodes are getting matched together, giving a lower number. The reason it is this way is because the visualization is a “tree” and a node cannot have multiple parents. Therefore, the A2 in row1 and A2 in row2 cannot appear as 2 different nodes (unless they’re different with diff uberon or label) because then A3 would have 2 parents – which is not allowed by the visualization (Vega).  If the two A2s were different, then the visualization would look like,
+Here, A3’s parent is A2 (in row2), so even though there’s no structure after A2 in row 1, the A3 in row 2 will be added to A2. Which is why the number of connections are lesser as a lot of the nodes are getting matched together, giving a lower number. The reason it is this way is because the visualization is a “tree” and a node cannot have multiple parents. Therefore, the A2 in row 1 and A2 in row 2 cannot appear as 2 different nodes (unless they’re different with diff uberon or label) because then A3 would have 2 parents – which is not allowed by the visualization (Vega).  If the two A2s were different, then the visualization would look like,
  
 ```
 A1 -------------->  A2 -> C1
