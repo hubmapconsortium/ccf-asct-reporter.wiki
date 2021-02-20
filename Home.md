@@ -21,4 +21,4 @@ The [CCF ASCT+B Reporter v2](https://hubmapconsortium.github.io/ccf-asct-reporte
 - Hrishikesh Paul (hrpaul@iu.edu): Reporter Designer and Developer
 - Katy Border (katy@indiana.edu)
 - Bruce W Herr II (bherr@indiana.edu)
-
+- Ellen Quardokus (ellenmq@iu.edu)
