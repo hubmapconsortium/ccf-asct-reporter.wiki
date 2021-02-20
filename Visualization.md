@@ -89,12 +89,44 @@ The nodes in the last layer of the partonomy tree are technically not a part of 
 
 The bimodal network links the anatomical structures to the cell types, and then the cell types to the biomarkers. This section will be describing how that is done.
 
-### Cell Type Layer
+### Cell Type Layer (CT nodes)
 
 These nodes are colored in blue. They are built by using 2 configuration variables `bimodal_distance_x`(which is the horizontal distance between the last layer of the AS nodes and the CT nodes) and `bimodal_distance_y` (which is the vertical distance between each CT node). These both can be configured on the fly (please see Graph Controls). Hovering and clicking on these nodes will highlight the respective AS and B nodes that the node is connected to. These connections are made by using the last layer of the anatomical structures from the main data. These nodes are case sensitive. Uniqueness of these nodes are defines by the combination of the name, ontology link and the rdfs label.
 
-### Biomarker Layer
+### Biomarker Layer (B nodes)
 
 These nodes are colored in green. They are built by using 2 configuration variables `bimodal_distance_x`(which is the horizontal distance between the CT nodes and the B nodes) and `bimodal_distance_y` (which is the vertical distance between each B node). These both can be configured on the fly (please see Graph Controls). Hovering and clicking on these nodes will highlight the respective CT and B nodes that the node is connected to. These nodes are case sensitive. Uniqueness of these nodes are defines by the combination of the name, ontology link and the rdfs label.
 
+## Interactions & Tooltips
+
+Each node in the network can be hovered over to highlight its path links. Additionally, for better visual purposes, a node can be clicked to bold its name and persist the color of the path connecting the nodes. Clicking on an AS node (last layer), colors the AS to CT paths, as well as CT to B paths. Clicking on a B node highlights the B to CT paths and CT to AS paths. Any clicked node can be clicked again to unbold and dehighlight. Hovering or clicking will cause the nodes that are not a part of the connections will be "dimmed" to reduce visualization clutter.
+
+Hovering over a node also reveals a floating tooltip, that has the following information,
+- Name
+- Degree
+- Indegree
+- Outdegree
+- Uberon/Link
+
+## Graph Functions
+
+There are different functions that can be used to visualize/arrange the CT and B nodes.
+
+### Sorting
+
+The CT and B nodes can be sorted **alphabetically** (default) or by their **degree**. A degree is defined as the sum of the number of incoming and outgoing connections. 
+
+### Sizing
+
+The CT and B nodes can be sized according to,
+- **Indegree**: number of incoming connections to the node
+- **Outdegree**: number of outgoing connections from the node
+- **Degree**: sum of the indegree and outdegree
+
+### Type of Biomarker
+
+B nodes have an additional function where the user can choose between which biomarkers to show based on their type. Currently there are 2 types,
+
+- gene
+- protein
 
