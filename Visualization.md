@@ -1,14 +1,100 @@
 This page describes how the Reporter works, the different functions offered and the aspects of the visualization that the user can control. 
 
-# Data Format
+## Data Format
 
 The data that the visualization uses can be found [here](https://docs.google.com/spreadsheets/d/1tK916JyG5ZSXW_cXfsyZnzXfjyoN-8B2GXLbYD6_vF0/edit#gid=2034682742). The data is formatted in a specific way to keep it standardized across all organs and make it easier to convert the data in to a machine readable format. Below are some of the key characteristics of the tables,
 - First 10 rows are reserved for author details, comments and other meta data.
 - The 11th row is the most important row where each column has to have text in the following pattern(s) - `ENTITY/NUMBER/DATA_TYPE`
-   - ENTITY can be `AS`, `CT`, `BP, `BG`, `REF`
+   - ENTITY can be `AS`, `CT`, `BP`, `BG`, `REF`
    - NUMBER can be non-negative numbers starting from 1
    - DATA_TYPE can be `ID`, `LABEL`, `DOI`
 
 - Example: `AS/1`, `AS/1/ID`, `BP/1/LABEL`
 
-For the data to be visualized, the data **must** conform to this structure. 
+#### Important 
+
+- For the data to be visualized, the data **must** conform to this structure. 
+- There should be only one item per cell. Multiple items in a single cell separated by commas or any delimiter will be considered and visualized as a single entity. 
+- Headers must be on row 11. The positioning of the columns do not matter (i.e `AS/1/LABEL` does have to be beside `AS/1`. It can be anywhere on the table as long as the column header is on row 11).
+
+
+## Partonomy Tree
+
+The partonomy tree visualizes anatomical structures (AS) and substructures. They are color coded in red. It makes use of [Vega's Tree Layout](https://vega.github.io/vega/examples/tree-layout/) to visualize relationships between anatomical structures and substructures. The tree consists for a root node called `Body`. This node is a pseudo node, and is added to keep the visualization error free. Since it is a tree structure, having multiple parents for a node violated the algorithm. Therefore, to precent any errors why [comparing](https://github.com/hubmapconsortium/ccf-asct-reporter/wiki/Compare) or linking your own sheet to envision, the Body node acts as a singular parent.
+
+On hovering over any AS nodes which is not on the last layer (leaf nodes) will reveal a tooltip that will show the structure's ontology link. Please note that this part of the visualization is not interactive. This part of the visualization can also not be sorted.
+
+### Defining Uniqueness of Nodes
+
+To create a error free visualization while also trying to capture the requirements of the data, the Reporter takes a few steps to define unique nodes. The algorithm uses a combination of,
+1. name of the structure
+2. ontology link of the structure
+3. rdfs label of the structure
+4. a custom comparator value that keeps tract of the current node's parent(s).
+
+The comparator is needed because there are many instances where the node has the same name, ontology link and rdfs label, but have different parents. So if the comparator was not present, such nodes would get merged and would be show linked to the parent node that appears first in the visualization creating process. Below is what the object of a `TreeNode` looks like,
+```typescript
+{
+  children: 8
+  color: "#E41A1C"
+  comparator: "BodyBodyundefinedheartheartUBERON:0000948left atriumleft cardiac atriumUBERON:0002079"
+  depth: 2
+  groupName: "Multi-parent Nodes"
+  id: 18
+  isNew: false
+  label: "left cardiac atrium"
+  name: "left atrium"
+  ontologyId: "UBERON:0002079"
+  parent: 3
+  parents: []
+  pathColor: "#ccc"
+  problem: false
+  type: "AS"
+  x: 400.00000000000006
+  y: 811.4035087719299
+  Symbol(vega_id): 17
+}
+```
+
+### Peculiar Behavior
+
+Sometimes, the anatomical structures count can be lesser than the **absolute** count. This is due to the fact that this algorithm is a tree, and having multiple parent nodes is not allowed. So such nodes are clubbed together, if they occur. For example, consider,
+
+AS1 | AS2 | AS3 | CT1 | B1 |
+-----| ------| ------|------|-----| 
+A1   | A2   |         | C1   | B   |          row1
+A1   | A2   | A3   | C2   | B  |
+
+The visualization would be
+
+`A1 ->  A2 -> A3 ->  C2-> B`
+ 
+Here, A3’s parent is A2 (in row2), so even though there’s no structure after A2 in row1, the A3 in row2 will be added to A2. Which is why the number of connections are lesser as a lot of the nodes are getting matched together, giving a lower number. The reason it is this way is because the visualization is a “tree” and a node cannot have multiple parents. Therefore, the A2 in row1 and A2 in row2 cannot appear as 2 different nodes (unless they’re different with diff uberon or label) because then A3 would have 2 parents – which is not allowed by the visualization (Vega).  If the two A2s were different, then the visualization would look like,
+ 
+```
+A1 -------------->  A2 -> C1
+ \
+  \ ------------->  A2 -> A3 -> C2
+```
+
+(when then would probably make up for those lost connections)      
+
+### Last Layer of the Partonomy Tree
+
+The nodes in the last layer of the partonomy tree are technically not a part of the tree. These nodes behave differently than all the other AS nodes (red nodes). This is due to the fact that the bimodal network is overlapped with the last layer of the tree, so that this behavior can be moved forward to create the other layers of the bimodal network. The `x` and `y` coordinates are used to build the first level of the bimodal network, that is then placed on top of the layer layer of the partonomy tree. This is a perfect overlap because the coordinates for all the nodes are the same. By being placed in a custom built visualization, it follows the algorithm that makes it interactive. Hovering and clicking on these nodes will highlight the respective CT and B nodes that the node is connected to.
+
+
+
+## Bimodal Network
+
+The bimodal network links the anatomical structures to the cell types, and then the cell types to the biomarkers. This section will be describing how that is done.
+
+### Cell Type Layer
+
+These nodes are colored in blue. They are built by using 2 configuration variables `bimodal_distance_x`(which is the horizontal distance between the last layer of the AS nodes and the CT nodes) and `bimodal_distance_y` (which is the vertical distance between each CT node). These both can be configured on the fly (please see Graph Controls). Hovering and clicking on these nodes will highlight the respective AS and B nodes that the node is connected to. These connections are made by using the last layer of the anatomical structures from the main data. These nodes are case sensitive. Uniqueness of these nodes are defines by the combination of the name, ontology link and the rdfs label.
+
+### Biomarker Layer
+
+These nodes are colored in green. They are built by using 2 configuration variables `bimodal_distance_x`(which is the horizontal distance between the CT nodes and the B nodes) and `bimodal_distance_y` (which is the vertical distance between each B node). These both can be configured on the fly (please see Graph Controls). Hovering and clicking on these nodes will highlight the respective CT and B nodes that the node is connected to. These nodes are case sensitive. Uniqueness of these nodes are defines by the combination of the name, ontology link and the rdfs label.
+
+
