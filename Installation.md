@@ -1,4 +1,9 @@
-For development,
+## Dependencies
+
+- node/npm
+- angular cli
+
+## For development
 
 ```shell
 $ git clone https://github.com/hubmapconsortium/ccf-asct-reporter
@@ -14,7 +19,7 @@ $ npm install
 $ npm start
 ```
 
-For production,
+## For production
 
 ```shell
 $ git clone https://github.com/hubmapconsortium/ccf-asct-reporter
