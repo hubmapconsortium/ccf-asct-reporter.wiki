@@ -28,7 +28,9 @@ $ cd ccf-asct-reporter
 # Miner
 $ git subtree push --prefix data-miner miner master
 ```
+
 **Note:** The Reporter is automatically built using TravisCI for the develop and main branches. 
+
 ---
 
 [Back to Home](https://github.com/hubmapconsortium/ccf-asct-reporter/wiki)
