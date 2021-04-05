@@ -386,20 +386,20 @@ Sets the vertical width of the bimodal nodes (distance between AS and CT nodes/C
 ## Compare
 ---
 
-You can now compare your own data with the ASCT+B Master data that is visualized on the Reporter. In order to do this, you will need to have you data on Google Sheets (uploading XL files is not supported) with public access, that can be uploaded in the Reporter. This feature is particularly useful if you have a subset of the data that you have found in your research and you would like to see how it compares to the data in the ASCT+B Tables.
+You can now compare your own data with that found in the ASCT+B Master tables, which is visualized in the ASCT+B Reporter. In order to do this, you will need to have your data in the ASCT+B table Google Sheets template with public access that can be uploaded into the Reporter. NOTE: .xls files are not supported.  The Compare feature is particularly useful if you have data from your own research that you would like to compare to the data in the ASCT+B Master Tables.
 
 <br>
 
 #### Usage
 
-1. To access the Compare feature, head over to the toolbar at the top and click on *Compare* (shown in the image below)
+1. To access the Compare feature, go to the toolbar at the top and click on *Compare* (shown in the image below)
 
    <img src="assets/docs/compare/toolbar.png" alt="Compare Icon Toolbar" class="md-img p-2 w-75">
    <br>
    <br>
 
 2. A drawer will pop up from the side that will show a few instructions and the various input fields.
-   - **Title**: *Optional*. This is the title by which the uploaded sheet can be identified by. By default it is given a title in the format `Sheet <number>`. This number corresponds to the index of the sheet in the compare feature. If you have added sheets, the default title of the sheets would be `Sheet 1` and `Sheet 2` respectively.
+   - **Title**: *Optional*. This is the title by which the uploaded sheet can be identified. By default it is given a title in the format `Sheet <number>`. This number corresponds to the index of the sheet in the compare feature. If you have added sheets, the default title of the sheets would be `Sheet 1` and `Sheet 2` respectively.
    - **Description**: *Optional*. This field holds a small description about what your data is about. It is empty by default.
    - **Google Sheets Link**: *Required*. This field will hold the sheet link to your data. Your data has to be in the specified format that can be found [here](https://docs.google.com/spreadsheets/d/1bsA-HngthTD7NtzAfab8t3EVjFFT439-Pc-mp_mdZUU/edit#gid=0).
    - **Color picker**: *Optional*. This is a swatch that will allow you to pick the color. A random color is assigned my default.
@@ -417,12 +417,12 @@ You can now compare your own data with the ASCT+B Master data that is visualized
    <br>
    <br>
 
-5. Reports are generated for each separately that lists various statistics (common counts, uncommon counts etc). More information about the report can hbe found [here](/docs?id=8).
+5. Reports are generated for each separately that lists various statistics (common counts, uncommon counts etc). More information about the report can be found [here](/docs?id=8).
 
 #### Characteristics
 
    - All links (paths, relationships) that are common between the master data and the uploaded data are highlighted in the selected color.
-   - All nodes that are common between teh master data and the uploaded data are highlighted in the selected color.
+   - All nodes that are common between the master table and the uploaded data are highlighted in the selected color.
    - All the new nodes have been added to the visualization with a dashed stoke around them in the selected color.
 
 <br>
@@ -439,7 +439,9 @@ In order for the compare feature to work properly, make sure,
 
 <br>
 
-*To try it out, head to the [Kidney Visualization](/vis?sheet=kidney&version=latest) and try to compare [this](https://docs.google.com/spreadsheets/d/1qG7Uy7G-SMN3p1nqz1ulOBxbb2Oif2A7OnX94U39B08/edit#gid=0) sheet to replicate the above demonstration.*
+*To try it out, go to the [Kidney Visualization](/vis?sheet=kidney&version=latest) and try to compare [this](https://docs.google.com/spreadsheets/d/1qG7Uy7G-SMN3p1nqz1ulOBxbb2Oif2A7OnX94U39B08/edit#gid=0) sheet to replicate the above demonstration.*
+
+
 
 
 
@@ -514,5 +516,126 @@ This visualization is a traditional, hierarchical structure that displays anatom
 3. Clicking on a name will bring up the bottom sheet with the additional information. 
 
    <img src="assets/docs/indented-list/bottom.png" alt="Indented List bottom sheet" class="md-img p-2 w-75">
+   <br>
+   <br>
+
+
+## Report
+---
+
+The report computes and generates various statistics from the data (current organ sheet). These can be exported in XL format. The numbers in the report are affected by the applied filters (eg. count for gene biomarkers, protein biomarkers etc).
+
+
+#### Usage
+
+1. Click on the **Report** button in the nav-bar to generate and show the report.
+
+   <img src="assets/docs/report/nav.png" alt="Report Icon Nav" class="md-img p-2 w-75">
+   <br>
+   <br>
+
+2. The generated report will pop up from the right.
+
+   <img src="assets/docs/report/report.png" alt="Report" class="md-img p-2 w-75">
+   <br>
+   <br>
+
+3. To download the Report in XL format, click on the download button at the top. If there are multiple compare sheets, these would be different sheets in the excel workbook.
+
+   <img src="assets/docs/report/report-download.png" alt="Report Download" class="md-img p-2 w-25">
+   <br>
+   <br>
+
+<br>
+
+#### Report Tabs
+
+<br>
+
+##### Main Sheet
+
+This tab will contain the statistics of the Main Master table of that selected organ. The main sections of this tab are,
+
+- **Unique Entities**: Unique counts of Anatomical Structures, Cell Types and Biomarkers.
+- **Entity Links**: Count of the linkages between various entities, namely,
+    - part_of
+    - located_in
+    - characterizes
+- **Ontology Links**: Shows the count of structures that have Ontology IDs and that do not have the same.
+- **Alphabetical listing of AS, CT & B**: This section has expandable panels that name provide the names of the nodes for which the counts were generated above.
+
+<br>
+
+##### Compare Sheet
+
+Each compare sheet has its own report. In order for data to be visible in this tab, make sure to use the [compare](/docs?id=6) feature and upload your data. These sheets can be individually downloaded as well as deleted. Once the data is there, this tab would look something like this,
+
+<img src="assets/docs/report/compare-report.png" alt="Report Download" class="md-img p-2 w-25">
+   <br>
+   <br>
+
+
+## Indented List
+---
+
+This visualization is a traditional, hierarchical structure that displays anatomical structures and its sub-structures. This makes use the of [Angular Material Tree](https://material.angular.io/components/tree/overview).
+
+<br>
+
+#### Usage
+
+1. Click on the **Indented List** icon button on the nav-bar.
+
+   <img src="assets/docs/indented-list/nav.png" alt="Indented List nav bar" class="md-img p-2 w-75">
+   <br>
+   <br>
+
+2. This will show the Indented list.
+
+   <img src="assets/docs/indented-list/il.png" alt="Indented List" class="md-img p-2 w-75">
+   <br>
+   <br>
+
+3. Clicking on a name will bring up the bottom sheet with the additional information. 
+
+   <img src="assets/docs/indented-list/bottom.png" alt="Indented List bottom sheet" class="md-img p-2 w-75">
+   <br>
+   <br>
+
+## Search
+---
+
+This useful feature allows for anatomical structures, cell types and biomarkers to be searched and pinpointed in the visualization. The input auto-complete filters the entities based on the name. Additionally, you can also select multiple structures to search for.
+
+<br>
+
+#### Usage
+
+1. Click on the search bar at at the top.
+
+   <img src="assets/docs/search/nav.png" alt="Search nav bar" class="md-img p-2 w-75">
+   <br>
+   <br>
+
+2. Type in the name in the input field. The options will keep changing as letters are typed (auto complete).
+
+   <img src="assets/docs/search/search.png" alt="Search typing" class="md-img p-2 w-75">
+   <br>
+   <br>
+
+3. Clicking on the available options will highlight those entities in the visualization with a light blue box around the name.
+
+   <img src="assets/docs/search/click.png" alt="Search typing" class="md-img p-2 w-75">
+   <br>
+   <br>
+
+## Export
+---
+
+The ASCT+B Reporter visualization can be saved out in PNG (Portable Network Graphics) and SVG (Scalable Vector Graphics File) format. The Vega Specification can also be exported in JSON format. The data that is currently being supplied to the visualization gets saved in this JSON too.
+
+This can be done by clicking on the download button on the navigation toolbar on the top (beside the refresh icon) and selecting the suitable image format.
+
+<img src="assets/docs/export/export.png" alt="Export" class="md-img p-2 w-75">
    <br>
    <br>
